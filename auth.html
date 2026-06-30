@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Sign Up | Book Your Vacations</title>
+  <meta name="description" content="Login or create your Book Your Vacations account to manage bookings, save preferences and get exclusive travel deals." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    body {
+      background: linear-gradient(135deg, #0A1628 0%, #142240 50%, #1e3050 100%);
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Decorative background shapes */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      opacity: 0.07;
+      pointer-events: none;
+    }
+    body::before {
+      width: 600px; height: 600px;
+      background: var(--gold);
+      top: -200px; right: -100px;
+    }
+    body::after {
+      width: 400px; height: 400px;
+      background: var(--gold-light);
+      bottom: -100px; left: -100px;
+    }
+
+    /* Back link */
+    .back-link {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.3s ease;
+      z-index: 10;
+    }
+    .back-link:hover { color: var(--gold-light); }
+
+    /* Auth Card */
+    .auth-card {
+      background: var(--white);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+      animation: heroFadeUp 0.6s ease both;
+    }
+
+    /* Brand Header */
+    .auth-header {
+      background: linear-gradient(135deg, #0A1628, #142240);
+      padding: 32px 40px 28px;
+      text-align: center;
+    }
+
+    .auth-logo {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .auth-tagline {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      display: block;
+    }
+
+    /* Tabs */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 2px solid var(--border);
+      background: var(--cream);
+    }
+
+    .auth-tab {
+      padding: 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+      letter-spacing: 0.04em;
+      font-family: var(--font-body);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+
+    .auth-tab.active {
+      color: var(--navy);
+      border-bottom-color: var(--gold);
+      background: var(--white);
+    }
+
+    .auth-tab:hover:not(.active) {
+      color: var(--navy);
+    }
+
+    /* Form Body */
+    .auth-body {
+      padding: 36px 40px 40px;
+    }
+
+    .auth-panel { display: none; }
+    .auth-panel.active { display: block; animation: fadeUp 0.35s ease both; }
+
+    .auth-body h2 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .auth-body > p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Form groups */
+    .auth-field {
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .auth-field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      margin-bottom: 7px;
+    }
+
+    .auth-field input,
+    .auth-field select {
+      width: 100%;
+      padding: 13px 42px 13px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      -webkit-appearance: none;
+    }
+
+    .auth-field input:focus,
+    .auth-field select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(201,168,76,0.12);
+    }
+
+    .auth-field.error input {
+      border-color: #e74c3c;
+    }
+
+    .auth-field .field-icon {
+      position: absolute;
+      right: 14px;
+      top: 38px;
+      color: var(--text-light);
+      font-size: 0.85rem;
+    }
+
+    .auth-field .toggle-pwd {
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .auth-field .toggle-pwd:hover { color: var(--gold); }
+
+    .auth-field .err-msg {
+      font-size: 0.73rem;
+      color: #e74c3c;
+      margin-top: 5px;
+      display: none;
+    }
+    .auth-field.error .err-msg { display: block; }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Submit button */
+    .auth-submit {
+      width: 100%;
+      padding: 15px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .auth-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,168,76,0.35);
+    }
+
+    .auth-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Divider */
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .auth-divider span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Switch link */
+    .auth-switch {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .auth-switch button {
+      color: var(--gold);
+      font-weight: 600;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: inherit;
+      padding: 0;
+      transition: color 0.2s;
+    }
+    .auth-switch button:hover { color: var(--navy); }
+
+    /* Alert messages */
+    .auth-alert {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      display: none;
+      animation: fadeUp 0.3s ease;
+    }
+    .auth-alert.error { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .auth-alert.success { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+
+    /* Password strength */
+    .pwd-strength {
+      margin-top: 8px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .pwd-strength-bar {
+      height: 100%;
+      border-radius: 4px;
+      width: 0;
+      transition: width 0.4s ease, background 0.4s ease;
+    }
+
+    /* Terms */
+    .auth-terms {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+    .auth-terms a { color: var(--gold); }
+
+    @media (max-width: 520px) {
+      .auth-body { padding: 28px 24px 32px; }
+      .auth-header { padding: 24px 24px 20px; }
+      .form-row-2 { grid-template-columns: 1fr; gap: 0; }
+      .back-link { top: 16px; left: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Back to home -->
+<a href="index.html" class="back-link" aria-label="Go back to home">
+  <i class="fas fa-arrow-left"></i> Back to Home
+</a>
+
+<div class="auth-card">
+
+  <!-- brand logo and title -->
+  <div class="auth-header">
+    <span class="auth-logo">Book Your Vacations</span>
+    <span class="auth-tagline">Travel with Trust</span>
+  </div>
+
+  <!-- login/signup toggles -->
+  <div class="auth-tabs" role="tablist">
+    <button class="auth-tab active" id="tab-login" role="tab" aria-selected="true"
+            aria-controls="panel-login" onclick="switchTab('login')">
+      <i class="fas fa-sign-in-alt" style="margin-right:6px;"></i> Login
+    </button>
+    <button class="auth-tab" id="tab-signup" role="tab" aria-selected="false"
+            aria-controls="panel-signup" onclick="switchTab('signup')">
+      <i class="fas fa-user-plus" style="margin-right:6px;"></i> Sign Up
+    </button>
+  </div>
+
+  <div class="auth-body">
+
+    <!-- ── LOGIN PANEL ── -->
+    <div class="auth-panel active" id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+      <h2>Welcome Back!</h2>
+      <p>Sign in to your account to manage bookings and preferences.</p>
+
+      <div class="auth-alert" id="login-alert"></div>
+
+      <form id="loginForm" novalidate>
+
+        <div class="auth-field" id="lf-email">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" name="email" placeholder="your@email.com"
+                 autocomplete="email" required aria-required="true" />
+          <i class="fas fa-envelope field-icon"></i>
+          <span class="err-msg">Please enter a valid email.</span>
+        </div>
+
+        <div class="auth-field" id="lf-password">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" placeholder="Enter your password"
+                 autocomplete="current-password" required aria-required="true" />
+          <i class="fas fa-eye field-icon toggle-pwd" id="loginPwdToggle" tabindex="0"
+             aria-label="Show/hide password" role="button"></i>
+          <span class="err-msg">Please enter your password.</span>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;margin-bottom:20px;">
+          <button type="button"
+                  style="background:none;border:none;color:var(--gold);font-size:0.82rem;
+                         cursor:pointer;font-family:var(--font-body);"
+                  onclick="showForgotAlert()">
+            Forgot password?
+          </button>
+        </div>
+
+        <button type="submit" class="auth-submit" id="loginSubmitBtn">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+
+      </form>
+
+      <div class="auth-switch">
+        Don't have an account?
+        <button onclick="switchTab('signup')">Create one now</button>
+      </div>
+    </div>
+
+    <!-- ── SIGNUP PANEL ── -->
+    <div class="auth-panel" id="panel-signup" role="tabpanel" aria-labelledby="tab-signup">
+      <h2>Create Account</h2>
+      <p>Join thousands of happy travelers who trust us for their dream holidays.</p>
+
+      <div class="auth-alert" id="signup-alert"></div>
+
+      <form id="signupForm" novalidate>
+
+        <div class="form-row-2">
+          <div class="auth-field" id="sf-name">
+            <label for="signup-name">Full Name</label>
+            <input type="text" id="signup-name" name="name" placeholder="Your full name"
+                   autocomplete="name" required aria-required="true" />
+            <i class="fas fa-user field-icon"></i>
+            <span class="err-msg">Please enter your full name (min 3 chars).</span>
+          </div>
+          <div class="auth-field" id="sf-phone">
+            <label for="signup-phone">Phone Number</label>
+            <input type="tel" id="signup-phone" name="phone" placeholder="10-digit number"
+                   autocomplete="tel" required aria-required="true" />
+            <i class="fas fa-phone field-icon"></i>
+            <span class="err-msg">Enter a valid 10-digit mobile number.</span>
+          </div>
+        </div>
+
+        <div class="auth-field" id="sf-email">
+          <label for="signup-email">Email Address</label>
+          <input type="email" id="signup-email" name="email" placeholder="your@email.com"
+                 autocomplete="email" required aria-required="true" />
+          <i class="fas fa-envelope field-icon"></i>
+          <span class="err-msg">Please enter a valid email address.</span>
+        </div>
+
+        <div class="form-row-2">
+          <div class="auth-field" id="sf-city">
+            <label for="signup-city">City</label>
+            <input type="text" id="signup-city" name="city" placeholder="Your city"
+                   autocomplete="address-level2" />
+            <i class="fas fa-map-marker-alt field-icon"></i>
+          </div>
+          <div class="auth-field">
+            <label for="signup-gender">Gender</label>
+            <select id="signup-gender" name="gender">
+              <option value="">Prefer not to say</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="auth-field" id="sf-password">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" name="password"
+                 placeholder="Min 8 characters" autocomplete="new-password"
+                 required aria-required="true" />
+          <i class="fas fa-eye field-icon toggle-pwd" id="signupPwdToggle" tabindex="0"
+             aria-label="Show/hide password" role="button"></i>
+          <span class="err-msg">Password must be at least 8 characters.</span>
+          <div class="pwd-strength"><div class="pwd-strength-bar" id="pwdStrengthBar"></div></div>
+        </div>
+
+        <div class="auth-field" id="sf-confirm">
+          <label for="signup-confirm">Confirm Password</label>
+          <input type="password" id="signup-confirm" name="confirm"
+                 placeholder="Re-enter your password" autocomplete="new-password"
+                 required aria-required="true" />
+          <i class="fas fa-lock field-icon"></i>
+          <span class="err-msg">Passwords do not match.</span>
+        </div>
+
+        <button type="submit" class="auth-submit" id="signupSubmitBtn">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+
+        <p class="auth-terms">
+          By signing up, you agree to our
+          <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+        </p>
+
+      </form>
+
+      <div class="auth-switch">
+        Already have an account?
+        <button onclick="switchTab('login')">Login here</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+'use strict';
+
+// ── Redirect if already logged in ──────────────────────────
+if (isLoggedIn()) {
+  window.location.replace('profile.html');
+}
+
+// ── Tab switching ──────────────────────────────────────────
+function switchTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach(t => {
+    t.classList.toggle('active', t.id === `tab-${tab}`);
+    t.setAttribute('aria-selected', t.id === `tab-${tab}`);
+  });
+  document.querySelectorAll('.auth-panel').forEach(p => {
+    p.classList.toggle('active', p.id === `panel-${tab}`);
+  });
+}
+
+// ── Password toggle ────────────────────────────────────────
+function setupPwdToggle(toggleId, inputId) {
+  const toggle = document.getElementById(toggleId);
+  const input  = document.getElementById(inputId);
+  if (!toggle || !input) return;
+  const handler = () => {
+    const isText = input.type === 'text';
+    input.type = isText ? 'password' : 'text';
+    toggle.classList.toggle('fa-eye', isText);
+    toggle.classList.toggle('fa-eye-slash', !isText);
+  };
+  toggle.addEventListener('click', handler);
+  toggle.addEventListener('keydown', e => { if (e.key === 'Enter') handler(); });
+}
+
+setupPwdToggle('loginPwdToggle', 'login-password');
+setupPwdToggle('signupPwdToggle', 'signup-password');
+
+// ── Password strength ──────────────────────────────────────
+document.getElementById('signup-password')?.addEventListener('input', function() {
+  const val = this.value;
+  const bar = document.getElementById('pwdStrengthBar');
+  if (!bar) return;
+  let strength = 0;
+  if (val.length >= 8) strength++;
+  if (/[A-Z]/.test(val)) strength++;
+  if (/[0-9]/.test(val)) strength++;
+  if (/[^a-zA-Z0-9]/.test(val)) strength++;
+  const pct    = strength * 25;
+  const colors = ['', '#e74c3c', '#f59e0b', '#3b82f6', '#22c55e'];
+  bar.style.width = pct + '%';
+  bar.style.background = colors[strength] || '';
+});
+
+// ── Show alert ─────────────────────────────────────────────
+function showAlert(id, msg, type) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.className = `auth-alert ${type}`;
+  el.style.display = 'block';
+  el.scrollIntoView({ block: 'nearest' });
+}
+
+// ── Set field error ────────────────────────────────────────
+function setFieldError(groupId, hasError) {
+  const g = document.getElementById(groupId);
+  if (g) g.classList.toggle('error', hasError);
+}
+
+// ── Forgot password helper ─────────────────────────────────
+function showForgotAlert() {
+  showAlert('login-alert', '📧 Please email us at info@bookyourvacations.in to reset your password.', 'success');
+}
+
+// ── LOGIN FORM ─────────────────────────────────────────────
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const email    = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+
+  let valid = true;
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const pwdOk   = password.length > 0;
+
+  setFieldError('lf-email',    !emailOk);
+  setFieldError('lf-password', !pwdOk);
+
+  if (!emailOk || !pwdOk) return;
+
+  const btn = document.getElementById('loginSubmitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+
+  setTimeout(() => {
+    const result = loginUser(email, password);
+    if (result.success) {
+      showAlert('login-alert', `✓ Welcome back, ${result.user.name}! Redirecting...`, 'success');
+      setTimeout(() => window.location.href = 'profile.html', 800);
+    } else {
+      showAlert('login-alert', result.message, 'error');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+    }
+  }, 600);
+});
+
+// ── SIGNUP FORM ────────────────────────────────────────────
+document.getElementById('signupForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name     = document.getElementById('signup-name').value.trim();
+  const phone    = document.getElementById('signup-phone').value.replace(/\s/g, '');
+  const email    = document.getElementById('signup-email').value.trim();
+  const password = document.getElementById('signup-password').value;
+  const confirm  = document.getElementById('signup-confirm').value;
+  const city     = document.getElementById('signup-city').value.trim();
+  const gender   = document.getElementById('signup-gender').value;
+
+  const nameOk    = name.length >= 3;
+  const phoneOk   = /^[6-9]\d{9}$/.test(phone);
+  const emailOk   = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const pwdOk     = password.length >= 8;
+  const confirmOk = password === confirm;
+
+  setFieldError('sf-name',     !nameOk);
+  setFieldError('sf-phone',    !phoneOk);
+  setFieldError('sf-email',    !emailOk);
+  setFieldError('sf-password', !pwdOk);
+  setFieldError('sf-confirm',  !confirmOk);
+
+  if (!nameOk || !phoneOk || !emailOk || !pwdOk || !confirmOk) return;
+
+  const btn = document.getElementById('signupSubmitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating account...';
+
+  setTimeout(() => {
+    const result = registerUser({ name, phone, email, password, city, gender });
+    if (result.success) {
+      showAlert('signup-alert', `✓ Account created! Welcome, ${result.user.name}!`, 'success');
+      setTimeout(() => window.location.href = 'profile.html', 900);
+    } else {
+      showAlert('signup-alert', result.message, 'error');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+    }
+  }, 700);
+});
+</script>
+
+</body>
+</html>

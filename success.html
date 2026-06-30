@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Confirmed! | Book Your Vacations</title>
+  <meta name="description" content="Thank you for your enquiry! Your booking request has been received by Book Your Vacations. Our team will contact you shortly." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    body { background: var(--cream); }
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<main class="success-page" role="main">
+  <div class="success-card" style="position:relative; z-index:1;">
+
+    <!-- checkmark icon -->
+    <div class="success-icon">
+      <i class="fas fa-check" aria-hidden="true"></i>
+    </div>
+
+    <h1 id="successHeading" style="font-size:1.8rem; margin-bottom:10px;">Enquiry Received! 🎉</h1>
+    <p id="successSubtext" style="font-size:1.05rem; margin-bottom:8px;">Thank you for reaching out to <strong>Book Your Vacations</strong>.</p>
+    <p id="successBody">Our travel expert will review your requirements and contact you within <strong>24 hours</strong> with a personalised itinerary and quote.</p>
+    <p id="contactSoon" style="font-weight: 600; color: var(--navy); margin-top: 14px; font-size: 1.05rem;">Our team will contact you soon.</p>
+
+    <div class="contact-note">
+      <p style="margin-bottom:6px;"><i class="fas fa-phone" style="color:var(--gold); margin-right:8px;"></i>
+        <strong>+91 9492738273</strong>
+      </p>
+      <p><i class="fas fa-envelope" style="color:var(--gold); margin-right:8px;"></i>
+        <strong>info@bookyourvacations.in</strong>
+      </p>
+    </div>
+
+    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:28px;">
+      Need immediate assistance? Call us or send us a WhatsApp message — we're available Mon–Sat, 9 AM to 7 PM IST.
+    </p>
+
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <a href="index.html" class="btn btn-primary" id="success-home-btn">
+        <i class="fas fa-home"></i> Back to Home
+      </a>
+      <a href="packages.html" class="btn btn-outline-dark" id="success-packages-btn">
+        <i class="fas fa-compass"></i> Browse Packages
+      </a>
+    </div>
+
+    <div style="margin-top:28px; padding-top:24px; border-top:1px solid var(--border); display:flex; justify-content:center; gap:16px;">
+      <a href="#" aria-label="Follow on Instagram" style="color:var(--text-muted); font-size:1.2rem; transition:color 0.3s;"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="Follow on Facebook" style="color:var(--text-muted); font-size:1.2rem; transition:color 0.3s;"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Subscribe on YouTube" style="color:var(--text-muted); font-size:1.2rem; transition:color 0.3s;"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p style="font-size:0.75rem; color:var(--text-light); margin-top:12px;">Follow us for travel inspiration &amp; exclusive deals</p>
+
+  </div>
+</main>
+
+<script>
+  // Confetti burst on load
+  (function createConfetti() {
+    const confettiContainer = document.getElementById('confetti');
+    const colors = ['#C9A84C', '#E2C06A', '#0A1628', '#22c55e', '#3b82f6', '#f59e0b', '#ec4899'];
+    for (let i = 0; i < 80; i++) {
+      const piece = document.createElement('div');
+      piece.classList.add('confetti-piece');
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.top = '-10px';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.width = (Math.random() * 8 + 6) + 'px';
+      piece.style.height = (Math.random() * 8 + 6) + 'px';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      piece.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      piece.style.animationDelay = (Math.random() * 2) + 's';
+      confettiContainer.appendChild(piece);
+    }
+    // Remove confetti after 6 seconds
+    setTimeout(() => confettiContainer.remove(), 6000);
+  })();
+
+  // Customize based on URL parameter
+  (function customizeSuccess() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const type = urlParams.get('type');
+    const total = urlParams.get('total');
+
+    if (type === 'payment') {
+      document.getElementById('successHeading').innerHTML = 'Booking Confirmed! 💳🎉';
+      document.getElementById('successSubtext').innerHTML = 'Thank you for booking your holiday with <strong>Book Your Vacations</strong>.';
+      document.getElementById('successBody').innerHTML = `Your secure payment of <strong>${total ? decodeURIComponent(total) : 'the total amount'}</strong> was processed successfully. A booking confirmation and tax invoice receipt have been sent to your registered email.`;
+      document.getElementById('contactSoon').textContent = 'Our team will contact you soon.';
+    }
+  })();
+</script>
+
+</body>
+</html>

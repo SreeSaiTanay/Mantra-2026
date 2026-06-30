@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Gallery | Book Your Vacations — Stunning Destination Photos</title>
+  <meta name="description" content="Explore our travel gallery — stunning photos from Goa, Kashmir, Kerala, Ladakh, Bali, Dubai, Singapore, Europe and more. Get inspired for your next holiday." />
+  <meta name="keywords" content="travel gallery india, travel photos goa kashmir bali, destination photos, travel inspiration india" />
+  <link rel="canonical" href="https://bookyourvacations.in/gallery.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-main">Book Your Vacations</span>
+      <span class="logo-sub">Travel with Trust</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="gallery.html" class="active" aria-current="page">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Enquire Now</a>
+    <button class="hamburger" id="hamburger" aria-label="Open mobile menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true">
+  <span class="mobile-menu-logo">BYV</span>
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="packages.html">Packages</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="mobile-menu-cta">Enquire Now &rarr;</a>
+  <div class="mobile-social">
+    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+  </div>
+</div>
+
+<!-- SLIM HERO -->
+<section class="slim-hero" aria-label="Gallery hero">
+  <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80" alt="Breathtaking mountain landscape at golden hour" />
+  <div class="slim-hero-content">
+    <span class="label">Explore</span>
+    <h1>Travel Gallery</h1>
+  </div>
+</section>
+
+
+<section class="section" style="background:var(--cream);" aria-labelledby="gallery-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Our Captures</span>
+      <h2 id="gallery-heading">Moments Worth Remembering</h2>
+      <div class="divider"></div>
+      <p>Every photo tells a story. Browse through our curated collection of travel photography from destinations around the world.</p>
+    </div>
+
+    <!-- Gallery Filter -->
+    <div class="filter-bar reveal" role="group" aria-label="Filter gallery by category">
+      <button class="filter-btn active" data-gfilter="all" id="gfilter-all">All</button>
+      <button class="filter-btn" data-gfilter="beaches" id="gfilter-beaches">Beaches</button>
+      <button class="filter-btn" data-gfilter="mountains" id="gfilter-mountains">Mountains</button>
+      <button class="filter-btn" data-gfilter="cities" id="gfilter-cities">Cities</button>
+      <button class="filter-btn" data-gfilter="nature" id="gfilter-nature">Nature</button>
+      <button class="filter-btn" data-gfilter="culture" id="gfilter-culture">Culture</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" id="galleryGrid">
+
+      <div class="gallery-item reveal" data-gcat="beaches" data-caption="Goa — Calangute Beach" role="button" tabindex="0" aria-label="View Goa beach photo">
+        <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=500&q=80" alt="Calangute beach in Goa with golden sands and blue water" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Goa</div>
+            <div class="gallery-item-cat">Beaches</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="mountains" data-caption="Kashmir — Dal Lake, Srinagar" role="button" tabindex="0" aria-label="View Kashmir photo">
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=500&q=80" alt="Dal Lake in Srinagar Kashmir with shikara boats" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Kashmir</div>
+            <div class="gallery-item-cat">Mountains</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="nature" data-caption="Kerala — Alleppey Backwaters" role="button" tabindex="0" aria-label="View Kerala backwaters photo">
+        <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=500&q=80" alt="Kerala backwaters with houseboat in Alleppey" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Kerala</div>
+            <div class="gallery-item-cat">Nature</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="cities" data-caption="Dubai — Burj Khalifa at Night" role="button" tabindex="0" aria-label="View Dubai photo">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500&q=80" alt="Dubai cityscape with Burj Khalifa illuminated at night" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Dubai</div>
+            <div class="gallery-item-cat">Cities</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="culture" data-caption="Bali — Tanah Lot Temple" role="button" tabindex="0" aria-label="View Bali temple photo">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500&q=80" alt="Bali traditional temple surrounded by rice terraces" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Bali</div>
+            <div class="gallery-item-cat">Culture</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="mountains" data-caption="Manali — Rohtang Pass" role="button" tabindex="0" aria-label="View Manali photo">
+        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=500&q=80" alt="Snow-covered Rohtang Pass in Manali Himachal Pradesh" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Manali</div>
+            <div class="gallery-item-cat">Mountains</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="cities" data-caption="Singapore — Marina Bay" role="button" tabindex="0" aria-label="View Singapore photo">
+        <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=500&q=80" alt="Singapore Marina Bay Sands reflecting in the water at dusk" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Singapore</div>
+            <div class="gallery-item-cat">Cities</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="mountains" data-caption="Ladakh — Pangong Lake" role="button" tabindex="0" aria-label="View Ladakh photo">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Pangong Lake in Ladakh with blue waters and mountains" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Ladakh</div>
+            <div class="gallery-item-cat">Mountains</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="cities" data-caption="Europe — Paris at Sunset" role="button" tabindex="0" aria-label="View Paris photo">
+        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=500&q=80" alt="Paris Eiffel Tower and city skyline at golden hour" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Paris, Europe</div>
+            <div class="gallery-item-cat">Cities</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="beaches" data-caption="Andaman Islands — Radhanagar Beach" role="button" tabindex="0" aria-label="View Andaman beach photo">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80" alt="Pristine white sand beach in Andaman Islands with turquoise water" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Andaman Islands</div>
+            <div class="gallery-item-cat">Beaches</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="nature" data-caption="Coorg — Coffee Plantations, Karnataka" role="button" tabindex="0" aria-label="View Coorg nature photo">
+        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=500&q=80" alt="Lush green coffee plantations in Coorg Karnataka" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Coorg, Karnataka</div>
+            <div class="gallery-item-cat">Nature</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="culture" data-caption="Rajasthan — Hawa Mahal, Jaipur" role="button" tabindex="0" aria-label="View Rajasthan culture photo">
+        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=500&q=80" alt="Hawa Mahal palace facade in Jaipur Rajasthan" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Jaipur, Rajasthan</div>
+            <div class="gallery-item-cat">Culture</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="beaches" data-caption="Thailand — Phi Phi Islands" role="button" tabindex="0" aria-label="View Thailand beach photo">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80" alt="Crystal clear waters and limestone cliffs of Phi Phi Islands Thailand" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Phi Phi Islands, Thailand</div>
+            <div class="gallery-item-cat">Beaches</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="nature" data-caption="Swiss Alps — Mountain Meadows" role="button" tabindex="0" aria-label="View Swiss Alps photo">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=80" alt="Swiss Alps green meadows and snow capped peaks" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Swiss Alps, Europe</div>
+            <div class="gallery-item-cat">Nature</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="culture" data-caption="Varanasi — Ghats on the Ganges" role="button" tabindex="0" aria-label="View Varanasi cultural photo">
+        <img src="https://images.unsplash.com/photo-1561361058-c24e0eda5499?w=500&q=80" alt="Varanasi ghats with boats on River Ganges at sunrise" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Varanasi, Uttar Pradesh</div>
+            <div class="gallery-item-cat">Culture</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="cities" data-caption="Amsterdam — Canals &amp; Flowers" role="button" tabindex="0" aria-label="View Amsterdam photo">
+        <img src="https://images.unsplash.com/photo-1534351590666-13e3e96b5702?w=500&q=80" alt="Amsterdam canal with colourful tulips and traditional buildings" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Amsterdam, Netherlands</div>
+            <div class="gallery-item-cat">Cities</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="mountains" data-caption="Himachal Pradesh — Spiti Valley" role="button" tabindex="0" aria-label="View Spiti Valley photo">
+        <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=500&q=80" alt="Spiti Valley monastery with rugged Himalayan mountains" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Spiti Valley, HP</div>
+            <div class="gallery-item-cat">Mountains</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="beaches" data-caption="Maldives — Overwater Bungalows" role="button" tabindex="0" aria-label="View Maldives photo">
+        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=500&q=80" alt="Maldives overwater bungalows on turquoise lagoon" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Maldives</div>
+            <div class="gallery-item-cat">Beaches</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="mountains" data-caption="Ooty — Doddabetta Peak View" role="button" tabindex="0" aria-label="View Ooty mountain photo">
+        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=500&q=80" alt="Scenic mountains and tea estates of Ooty" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Ooty, Tamil Nadu</div>
+            <div class="gallery-item-cat">Mountains</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="culture" data-caption="Agra — The Majestic Taj Mahal" role="button" tabindex="0" aria-label="View Taj Mahal photo">
+        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=500&q=80" alt="Taj Mahal marble dome glowing under the morning sky" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Agra, UP</div>
+            <div class="gallery-item-cat">Culture</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="mountains" data-caption="Darjeeling — Himalayan Foothills" role="button" tabindex="0" aria-label="View Darjeeling tea garden photo">
+        <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&q=80" alt="Darjeeling green tea plantation with mountain peaks behind" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Darjeeling, WB</div>
+            <div class="gallery-item-cat">Mountains</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="cities" data-caption="Japan — Tokyo Skyline &amp; Fuji" role="button" tabindex="0" aria-label="View Tokyo photo">
+        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=500&q=80" alt="Tokyo tower and city lights at twilight with Mount Fuji" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Tokyo, Japan</div>
+            <div class="gallery-item-cat">Cities</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="mountains" data-caption="Nepal — Snowy peaks of Annapurna" role="button" tabindex="0" aria-label="View Nepal photo">
+        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=500&q=80" alt="Snow covered Himalayan mountains in Pokhara Nepal" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Pokhara, Nepal</div>
+            <div class="gallery-item-cat">Mountains</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="nature" data-caption="Sri Lanka — Sigiriya Rock Fortress" role="button" tabindex="0" aria-label="View Sri Lanka fortress photo">
+        <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=500&q=80" alt="Huge Sigiriya ancient rock columns rising from jungle canopy" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Sigiriya, Sri Lanka</div>
+            <div class="gallery-item-cat">Nature</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="cities" data-caption="Sydney — Opera House &amp; Harbour" role="button" tabindex="0" aria-label="View Sydney photo">
+        <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=500&q=80" alt="Sydney Opera House and Harbour Bridge under bright skies" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Sydney, Australia</div>
+            <div class="gallery-item-cat">Cities</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="beaches" data-caption="Sydney — Bondi Beach Coastline" role="button" tabindex="0" aria-label="View Bondi beach photo">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80" alt="Bondi Beach with ocean pool and breaking waves" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Bondi Beach, Sydney</div>
+            <div class="gallery-item-cat">Beaches</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="nature" data-caption="USA — Grand Canyon National Park" role="button" tabindex="0" aria-label="View Grand Canyon photo">
+        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=500&q=80" alt="Spectacular red rock gorges of the Grand Canyon" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Grand Canyon, USA</div>
+            <div class="gallery-item-cat">Nature</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+      <div class="gallery-item reveal" data-gcat="nature" data-caption="Iceland — Aurora Borealis" role="button" tabindex="0" aria-label="View Northern Lights photo">
+        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=500&q=80" alt="Magical green northern lights glowing over snow mountains and rivers" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <div class="gallery-item-name">Iceland</div>
+            <div class="gallery-item-cat">Nature</div>
+          </div>
+        </div>
+        <div class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand-alt"></i></div>
+      </div>
+
+    </div><!-- /#galleryGrid -->
+  </div>
+</section>
+
+<!-- lightbox overlay -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">✕</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+  <div class="lightbox-inner">
+    <img src="" alt="" class="lightbox-img" id="lightboxImg" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<!-- footer -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-main">Book Your Vacations</span>
+        <span class="logo-sub">Travel with Trust</span>
+        <p>Your trusted travel partner since 2009.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="packages.html">Tour Packages</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-col">
+        <h4>Top Destinations</h4>
+        <nav class="footer-links" aria-label="Popular destinations">
+          <a href="packages.html">Goa</a>
+          <a href="packages.html">Kashmir</a>
+          <a href="packages.html">Kerala</a>
+          <a href="packages.html">Bali</a>
+          <a href="packages.html">Dubai</a>
+          <a href="packages.html">Europe</a>
+        </nav>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt ico"></i><span>Cyber Towers, Hitech City, Hyderabad</span></div>
+        <div class="footer-contact-item"><i class="fas fa-phone ico"></i><span><a href="tel:+919492738273" style="color:inherit;">+91 9492738273</a></span></div>
+        <div class="footer-contact-item"><i class="fas fa-envelope ico"></i><span>info@bookyourvacations.in</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <p>&copy; 2025 Book Your Vacations. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollToTop" aria-label="Scroll back to top"><i class="fas fa-arrow-up"></i></button>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/gallery.js"></script>
+</body>
+</html>

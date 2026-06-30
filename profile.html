@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile | Book Your Vacations</title>
+  <meta name="description" content="Manage your Book Your Vacations profile, personal details and bookings." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    body { background: var(--cream); }
+
+    /* ── Profile Layout ── */
+    .profile-page {
+      min-height: 100vh;
+      padding-top: var(--navbar-height);
+    }
+
+    /* Thin coloured top bar */
+    .profile-topbar {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      padding: 40px 0 80px;
+    }
+
+    .profile-topbar-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .profile-avatar-large {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      flex-shrink: 0;
+      border: 4px solid rgba(255,255,255,0.3);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .profile-avatar-large:hover { transform: scale(1.05); }
+
+    .profile-topbar-text h1 {
+      font-size: 1.6rem;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .profile-topbar-text p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .profile-topbar-badge {
+      margin-left: auto;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 50px;
+      padding: 6px 16px;
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── Main Content Area ── */
+    .profile-main {
+      max-width: var(--container-max);
+      margin: -44px auto 0;
+      padding: 0 24px 60px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ── Sidebar ── */
+    .profile-sidebar {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: calc(var(--navbar-height) + 16px);
+    }
+
+    .sidebar-menu {
+      padding: 8px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-body);
+      transition: all 0.2s ease;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      font-family: var(--font-body);
+    }
+
+    .sidebar-item:hover {
+      background: var(--cream);
+      color: var(--navy);
+    }
+
+    .sidebar-item.active {
+      background: rgba(201,168,76,0.1);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .sidebar-item .si-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-item.active .si-icon,
+    .sidebar-item:hover .si-icon {
+      background: var(--gold-pale);
+      color: var(--gold);
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 16px;
+    }
+
+    .sidebar-item.danger { color: #e74c3c; }
+    .sidebar-item.danger .si-icon { color: #e74c3c; }
+    .sidebar-item.danger:hover { background: #fef2f2; }
+
+    /* ── Content Panels ── */
+    .profile-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .profile-panel {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      display: none;
+      animation: fadeUp 0.35s ease both;
+    }
+
+    .profile-panel.active { display: block; }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .panel-title {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      color: var(--text-dark);
+    }
+
+    .panel-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Profile form fields */
+    .pf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .pf-group { display: flex; flex-direction: column; gap: 7px; }
+    .pf-group.full { grid-column: 1 / -1; }
+
+    .pf-group label {
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .pf-group input,
+    .pf-group select,
+    .pf-group textarea {
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      -webkit-appearance: none;
+    }
+
+    .pf-group input:read-only,
+    .pf-group input:disabled {
+      background: var(--cream);
+      color: var(--text-muted);
+      cursor: default;
+    }
+
+    .pf-group input:focus:not(:read-only),
+    .pf-group select:focus,
+    .pf-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(201,168,76,0.1);
+    }
+
+    /* Toast */
+    .profile-toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+
+    .profile-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .profile-toast.success { background: #166534; }
+    .profile-toast.error   { background: #991b1b; }
+
+    /* Bookings table */
+    .bookings-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .bookings-table th {
+      background: var(--cream);
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .bookings-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .bookings-table tr:last-child td { border-bottom: none; }
+    .bookings-table tr:hover td { background: var(--cream); }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .status-confirmed { background: #dcfce7; color: #166534; }
+    .status-completed { background: #dbeafe; color: #1e40af; }
+    .status-pending   { background: #fef9c3; color: #854d0e; }
+    .status-cancelled { background: #fee2e2; color: #991b1b; }
+
+    /* Preferences */
+    .pref-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pref-chip {
+      padding: 9px 18px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      background: var(--white);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .pref-chip.selected {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    .pref-chip:hover:not(.selected) {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    /* Change password */
+    .pwd-form-group { margin-bottom: 16px; }
+    .pwd-form-group label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+    .pwd-form-group input {
+      width: 100%;
+      max-width: 380px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .pwd-form-group input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(201,168,76,0.1);
+    }
+
+    /* Stats row */
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .profile-stat {
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .profile-stat .ps-num {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .profile-stat .ps-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .profile-main {
+        grid-template-columns: 1fr;
+        margin-top: -30px;
+      }
+      .profile-sidebar {
+        position: static;
+      }
+      .sidebar-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 12px;
+      }
+      .sidebar-item {
+        flex: 0 0 auto;
+        padding: 10px 14px;
+        font-size: 0.82rem;
+      }
+      .sidebar-divider { display: none; }
+      .pf-grid { grid-template-columns: 1fr; }
+      .profile-stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .profile-panel { padding: 24px 20px; }
+      .profile-topbar-badge { display: none; }
+      .profile-stats { grid-template-columns: 1fr; }
+      .bookings-table { font-size: 0.78rem; }
+      .bookings-table th, .bookings-table td { padding: 10px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR (same as other pages) -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="Book Your Vacations – Home">
+      <span class="logo-main">Book Your Vacations</span>
+      <span class="logo-sub">Travel with Trust</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open mobile menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true">
+  <span class="mobile-menu-logo">BYV</span>
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="packages.html">Packages</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+  <div class="mobile-social" style="margin-top:16px;">
+    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+  </div>
+</div>
+
+<!-- ── Profile Page ── -->
+<div class="profile-page">
+
+  <!-- Top coloured banner -->
+  <div class="profile-topbar">
+    <div class="profile-topbar-inner">
+      <div class="profile-avatar-large" id="profileAvatarLarge" aria-label="Profile avatar">
+        <span id="avatarInitial">U</span>
+      </div>
+      <div class="profile-topbar-text">
+        <h1 id="profileName">Welcome</h1>
+        <p id="profileEmail">Loading...</p>
+        <p id="profileMember" style="color:rgba(255,255,255,0.45); font-size:0.78rem;margin-top:4px;"></p>
+      </div>
+      <div class="profile-topbar-badge">
+        <i class="fas fa-star"></i> Trusted Traveler
+      </div>
+    </div>
+  </div>
+
+  <!-- Main grid -->
+  <div class="profile-main">
+
+    <!-- ── Sidebar ── -->
+    <aside class="profile-sidebar" role="navigation" aria-label="Profile menu">
+      <div class="sidebar-menu">
+        <button class="sidebar-item active" data-panel="details" onclick="showPanel('details')" id="sb-details">
+          <div class="si-icon"><i class="fas fa-user"></i></div>
+          Personal Details
+        </button>
+        <button class="sidebar-item" data-panel="bookings" onclick="showPanel('bookings')" id="sb-bookings">
+          <div class="si-icon"><i class="fas fa-suitcase"></i></div>
+          My Bookings
+        </button>
+        <button class="sidebar-item" data-panel="preferences" onclick="showPanel('preferences')" id="sb-preferences">
+          <div class="si-icon"><i class="fas fa-heart"></i></div>
+          Preferences
+        </button>
+        <button class="sidebar-item" data-panel="security" onclick="showPanel('security')" id="sb-security">
+          <div class="si-icon"><i class="fas fa-lock"></i></div>
+          Change Password
+        </button>
+        <div class="sidebar-divider"></div>
+        <a href="packages.html"
+           style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:var(--radius-md);
+                  font-size:0.9rem;font-weight:500;color:var(--text-body);text-decoration:none;transition:all 0.2s;">
+          <div class="si-icon"><i class="fas fa-compass"></i></div>
+          Browse Packages
+        </a>
+        <button class="sidebar-item danger" onclick="handleLogout()" id="sb-logout">
+          <div class="si-icon" style="color:#e74c3c;"><i class="fas fa-sign-out-alt"></i></div>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── Content Panels ── -->
+    <main class="profile-content" role="main">
+
+      <!-- ── PANEL: Personal Details ── -->
+      <section class="profile-panel active" id="panel-details" aria-labelledby="pd-title">
+
+        <div class="profile-stats" id="profileStats">
+          <div class="profile-stat">
+            <div class="ps-num" id="stat-trips">0</div>
+            <div class="ps-label">Trips Taken</div>
+          </div>
+          <div class="profile-stat">
+            <div class="ps-num" id="stat-destinations">0</div>
+            <div class="ps-label">Destinations</div>
+          </div>
+          <div class="profile-stat">
+            <div class="ps-num" id="stat-member">-</div>
+            <div class="ps-label">Member Since</div>
+          </div>
+        </div>
+
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="pd-title">Personal Details</h2>
+            <p class="panel-subtitle">Update your personal information anytime.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="editToggleBtn" onclick="toggleEditMode()" aria-label="Edit profile">
+            <i class="fas fa-edit"></i> Edit Profile
+          </button>
+        </div>
+
+        <form id="profileForm" novalidate>
+          <div class="pf-grid">
+            <div class="pf-group">
+              <label for="pf-name">Full Name</label>
+              <input type="text" id="pf-name" placeholder="Your full name" readonly />
+            </div>
+            <div class="pf-group">
+              <label for="pf-email">Email Address</label>
+              <input type="email" id="pf-email" placeholder="your@email.com" readonly />
+            </div>
+            <div class="pf-group">
+              <label for="pf-phone">Phone Number</label>
+              <input type="tel" id="pf-phone" placeholder="+91 XXXXXXXXXX" readonly />
+            </div>
+            <div class="pf-group">
+              <label for="pf-city">City</label>
+              <input type="text" id="pf-city" placeholder="Your city" readonly />
+            </div>
+            <div class="pf-group">
+              <label for="pf-gender">Gender</label>
+              <select id="pf-gender" disabled>
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+                <option value="">Prefer not to say</option>
+              </select>
+            </div>
+            <div class="pf-group">
+              <label for="pf-dob">Date of Birth</label>
+              <input type="date" id="pf-dob" readonly />
+            </div>
+            <div class="pf-group full">
+              <label for="pf-bio">About Me / Travel Bio</label>
+              <textarea id="pf-bio" rows="3" placeholder="Tell us about your travel style..." readonly
+                        style="resize:vertical;line-height:1.6;"></textarea>
+            </div>
+          </div>
+
+          <div id="editActions" style="display:none; gap:12px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary" id="saveProfileBtn">
+              <i class="fas fa-save"></i> Save Changes
+            </button>
+            <button type="button" class="btn btn-outline-dark" onclick="cancelEdit()">
+              Cancel
+            </button>
+          </div>
+        </form>
+
+      </section>
+
+      <!-- ── PANEL: My Bookings ── -->
+      <section class="profile-panel" id="panel-bookings" aria-labelledby="pb-title">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="pb-title">My Bookings</h2>
+            <p class="panel-subtitle">Your travel history and upcoming trips.</p>
+          </div>
+          <a href="packages.html" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus"></i> New Booking
+          </a>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="bookings-table" aria-label="Booking history">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Destination</th>
+                <th>Travel Date</th>
+                <th>Travelers</th>
+                <th>Amount</th>
+                <th>Type</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTableBody">
+              <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-muted);">Loading bookings...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:20px; padding:16px; background:var(--cream); border-radius:var(--radius-md);">
+          <p style="font-size:0.83rem; color:var(--text-muted);">
+            <i class="fas fa-info-circle" style="color:var(--gold);margin-right:6px;"></i>
+            To make a new booking or enquiry, please
+            <a href="contact.html" style="color:var(--gold);font-weight:600;">contact our team</a>
+            or call <a href="tel:+919492738273" style="color:var(--gold);font-weight:600;">+91 9492738273</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ── PANEL: Preferences ── -->
+      <section class="profile-panel" id="panel-preferences" aria-labelledby="pp-title">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="pp-title">Travel Preferences</h2>
+            <p class="panel-subtitle">Help us personalise your travel recommendations.</p>
+          </div>
+        </div>
+
+        <div style="margin-bottom:28px;">
+          <h4 style="font-size:0.88rem;font-weight:600;color:var(--text-dark);margin-bottom:6px;">
+            Trip Type <span style="color:var(--text-muted);font-weight:400;">(select all that apply)</span>
+          </h4>
+          <div class="pref-chips" id="tripTypeChips">
+            <span class="pref-chip" data-pref="Beach">🏖️ Beach</span>
+            <span class="pref-chip" data-pref="Mountains">🏔️ Mountains</span>
+            <span class="pref-chip" data-pref="Adventure">🧗 Adventure</span>
+            <span class="pref-chip" data-pref="Cultural">🏛️ Cultural</span>
+            <span class="pref-chip" data-pref="Wildlife">🦁 Wildlife</span>
+            <span class="pref-chip" data-pref="Honeymoon">💕 Honeymoon</span>
+            <span class="pref-chip" data-pref="Family">👨‍👩‍👧 Family</span>
+            <span class="pref-chip" data-pref="Solo">🎒 Solo</span>
+            <span class="pref-chip" data-pref="Luxury">💎 Luxury</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom:28px;">
+          <h4 style="font-size:0.88rem;font-weight:600;color:var(--text-dark);margin-bottom:6px;">
+            Budget Range (Per Person)
+          </h4>
+          <div class="pref-chips" id="budgetChips">
+            <span class="pref-chip" data-pref="budget-low">Under ₹15,000</span>
+            <span class="pref-chip" data-pref="budget-mid">₹15K – ₹40K</span>
+            <span class="pref-chip" data-pref="budget-high">₹40K – ₹1L</span>
+            <span class="pref-chip" data-pref="budget-luxury">₹1L+</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom:28px;">
+          <h4 style="font-size:0.88rem;font-weight:600;color:var(--text-dark);margin-bottom:6px;">
+            Preferred Regions
+          </h4>
+          <div class="pref-chips" id="regionChips">
+            <span class="pref-chip" data-pref="South India">South India</span>
+            <span class="pref-chip" data-pref="North India">North India</span>
+            <span class="pref-chip" data-pref="Himalayas">Himalayas</span>
+            <span class="pref-chip" data-pref="Southeast Asia">Southeast Asia</span>
+            <span class="pref-chip" data-pref="Middle East">Middle East</span>
+            <span class="pref-chip" data-pref="Europe">Europe</span>
+            <span class="pref-chip" data-pref="Far East">Far East</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="savePreferences()" id="savePrefsBtn">
+          <i class="fas fa-save"></i> Save Preferences
+        </button>
+      </section>
+
+      <!-- ── PANEL: Change Password ── -->
+      <section class="profile-panel" id="panel-security" aria-labelledby="ps-title">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="ps-title">Change Password</h2>
+            <p class="panel-subtitle">Keep your account secure with a strong password.</p>
+          </div>
+        </div>
+
+        <div id="pwd-alert" style="display:none;padding:12px 16px;border-radius:10px;font-size:0.85rem;margin-bottom:20px;"></div>
+
+        <form id="changePasswordForm" novalidate style="max-width:440px;">
+          <div class="pwd-form-group">
+            <label for="cur-pwd">Current Password</label>
+            <input type="password" id="cur-pwd" placeholder="Enter current password" required />
+          </div>
+          <div class="pwd-form-group">
+            <label for="new-pwd">New Password</label>
+            <input type="password" id="new-pwd" placeholder="Minimum 8 characters" required />
+          </div>
+          <div class="pwd-form-group">
+            <label for="conf-pwd">Confirm New Password</label>
+            <input type="password" id="conf-pwd" placeholder="Repeat new password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:8px;">
+            <i class="fas fa-lock"></i> Update Password
+          </button>
+        </form>
+
+        <div style="margin-top:40px;padding:20px;background:var(--cream);border-radius:var(--radius-md);">
+          <h4 style="font-size:0.9rem;font-weight:600;color:#e74c3c;margin-bottom:10px;">
+            <i class="fas fa-exclamation-triangle"></i> Danger Zone
+          </h4>
+          <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:14px;">
+            Logging out will end your current session on this browser.
+          </p>
+          <button class="btn btn-sm" onclick="handleLogout()"
+                  style="background:#e74c3c;color:white;border-radius:50px;">
+            <i class="fas fa-sign-out-alt"></i> Logout Now
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div class="profile-toast" id="profileToast" role="alert" aria-live="polite">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastMessage">Saved!</span>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+'use strict';
+
+// ── Guard: redirect if not logged in ──────────────────────
+const session = getSession();
+if (!session) {
+  window.location.replace('auth.html');
+}
+
+// ── Populate header ────────────────────────────────────────
+function populateHeader(user) {
+  if (!user) return;
+  const initial = user.name ? user.name.charAt(0).toUpperCase() : 'U';
+  const el = document.getElementById;
+
+  el('avatarInitial').textContent = initial;
+  el('profileName').textContent   = user.name || 'My Profile';
+  el('profileEmail').textContent  = user.email || '';
+
+  const joined = user.createdAt
+    ? new Date(user.createdAt).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })
+    : '';
+  if (joined) el('profileMember').textContent = 'Member since ' + joined;
+}
+
+populateHeader(session);
+
+// ── Populate personal details form ─────────────────────────
+function populateDetails(user) {
+  document.getElementById('pf-name').value   = user.name    || '';
+  document.getElementById('pf-email').value  = user.email   || '';
+  document.getElementById('pf-phone').value  = user.phone   || '';
+  document.getElementById('pf-city').value   = user.city    || '';
+  document.getElementById('pf-gender').value = user.gender  || '';
+  document.getElementById('pf-dob').value    = user.dob     || '';
+  document.getElementById('pf-bio').value    = user.bio     || '';
+}
+
+populateDetails(session);
+
+// ── Populate stats ─────────────────────────────────────────
+function populateStats(user) {
+  const bookings = user.bookings || [];
+  document.getElementById('stat-trips').textContent = bookings.length;
+  const uniqueDest = [...new Set(bookings.map(b => b.destination))].length;
+  document.getElementById('stat-destinations').textContent = uniqueDest;
+  const joined = user.createdAt
+    ? new Date(user.createdAt).getFullYear()
+    : new Date().getFullYear();
+  document.getElementById('stat-member').textContent = joined;
+}
+
+populateStats(session);
+
+// ── Populate bookings table ────────────────────────────────
+function populateBookings(user) {
+  const tbody = document.getElementById('bookingsTableBody');
+  const bookings = user.bookings || [];
+
+  if (bookings.length === 0) {
+    tbody.innerHTML = `
+      <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-muted);">
+        <div style="font-size:2rem;margin-bottom:12px;">🧳</div>
+        No bookings yet. <a href="packages.html" style="color:var(--gold);font-weight:600;">Explore packages →</a>
+      </td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = bookings.map(b => `
+    <tr>
+      <td><strong style="color:var(--navy);font-family:monospace;">${b.id}</strong></td>
+      <td>${b.destination}</td>
+      <td>${new Date(b.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
+      <td>${b.travelers} Pax</td>
+      <td style="font-weight:600;color:var(--navy);">${b.amount}</td>
+      <td><span class="status-pill ${b.type === 'International' ? 'status-pending' : 'status-confirmed'}"
+               style="background:${b.type === 'International' ? 'rgba(10,22,40,0.08)' : 'rgba(201,168,76,0.12)'};
+                      color:${b.type === 'International' ? 'var(--navy)' : '#7a5800'};">
+               ${b.type}</span></td>
+      <td><span class="status-pill status-${b.status.toLowerCase()}">${b.status}</span></td>
+    </tr>
+  `).join('');
+}
+
+populateBookings(session);
+
+// ── Populate preferences ───────────────────────────────────
+function populatePreferences(user) {
+  const prefs = user.preferences || [];
+  document.querySelectorAll('.pref-chip').forEach(chip => {
+    chip.classList.toggle('selected', prefs.includes(chip.dataset.pref));
+    chip.addEventListener('click', () => chip.classList.toggle('selected'));
+  });
+}
+
+populatePreferences(session);
+
+// ── Panel switching ────────────────────────────────────────
+function showPanel(name) {
+  document.querySelectorAll('.profile-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item[data-panel]').forEach(b => b.classList.remove('active'));
+
+  const panel = document.getElementById(`panel-${name}`);
+  const btn   = document.getElementById(`sb-${name}`);
+  if (panel) panel.classList.add('active');
+  if (btn)   btn.classList.add('active');
+
+  // Handle URL hash for bookings tab (for direct links)
+  if (name !== 'details') history.replaceState(null, '', `#${name}`);
+  else history.replaceState(null, '', window.location.pathname);
+}
+
+// Check hash on load
+if (window.location.hash === '#bookings') showPanel('bookings');
+
+// ── Edit mode ──────────────────────────────────────────────
+let editMode = false;
+
+function toggleEditMode() {
+  editMode = !editMode;
+  const fields = ['pf-name', 'pf-phone', 'pf-city', 'pf-dob', 'pf-bio'];
+  const select  = document.getElementById('pf-gender');
+  const btn     = document.getElementById('editToggleBtn');
+  const actions = document.getElementById('editActions');
+
+  if (editMode) {
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.removeAttribute('readonly');
+    });
+    select.removeAttribute('disabled');
+    btn.innerHTML = '<i class="fas fa-times"></i> Cancel';
+    btn.style.background = '#e74c3c';
+    actions.style.display = 'flex';
+    document.getElementById('pf-name').focus();
+  } else {
+    cancelEdit();
+  }
+}
+
+function cancelEdit() {
+  editMode = false;
+  const fields = ['pf-name', 'pf-phone', 'pf-city', 'pf-dob', 'pf-bio'];
+  const select  = document.getElementById('pf-gender');
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute('readonly', true);
+  });
+  select.setAttribute('disabled', true);
+
+  // Revert values
+  const s = getSession();
+  if (s) populateDetails(s);
+
+  document.getElementById('editToggleBtn').innerHTML = '<i class="fas fa-edit"></i> Edit Profile';
+  document.getElementById('editToggleBtn').style.background = '';
+  document.getElementById('editActions').style.display = 'none';
+}
+
+// Save profile
+document.getElementById('profileForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!editMode) return;
+
+  const updates = {
+    name:   document.getElementById('pf-name').value.trim(),
+    phone:  document.getElementById('pf-phone').value.trim(),
+    city:   document.getElementById('pf-city').value.trim(),
+    gender: document.getElementById('pf-gender').value,
+    dob:    document.getElementById('pf-dob').value,
+    bio:    document.getElementById('pf-bio').value.trim(),
+  };
+
+  if (!updates.name || updates.name.length < 3) {
+    showToast('Name must be at least 3 characters.', 'error');
+    return;
+  }
+
+  const updated = updateUserProfile(updates);
+  if (updated) {
+    populateHeader(updated);
+    cancelEdit();
+    showToast('Profile updated successfully!', 'success');
+  }
+});
+
+// ── Save preferences ───────────────────────────────────────
+function savePreferences() {
+  const selected = Array.from(document.querySelectorAll('.pref-chip.selected'))
+                        .map(c => c.dataset.pref);
+  updateUserProfile({ preferences: selected });
+  showToast('Travel preferences saved!', 'success');
+}
+
+// ── Change password ────────────────────────────────────────
+document.getElementById('changePasswordForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const cur  = document.getElementById('cur-pwd').value;
+  const nw   = document.getElementById('new-pwd').value;
+  const conf = document.getElementById('conf-pwd').value;
+  const alertEl = document.getElementById('pwd-alert');
+
+  if (!cur || !nw || !conf) {
+    showPwdAlert('All fields are required.', 'error');
+    return;
+  }
+  if (nw.length < 8) {
+    showPwdAlert('New password must be at least 8 characters.', 'error');
+    return;
+  }
+  if (nw !== conf) {
+    showPwdAlert('New passwords do not match.', 'error');
+    return;
+  }
+
+  const result = updatePassword(cur, nw);
+  if (result.success) {
+    showPwdAlert('✓ Password changed successfully!', 'success');
+    document.getElementById('changePasswordForm').reset();
+  } else {
+    showPwdAlert(result.message, 'error');
+  }
+});
+
+function showPwdAlert(msg, type) {
+  const el = document.getElementById('pwd-alert');
+  el.textContent = msg;
+  el.style.display = 'block';
+  el.style.background   = type === 'success' ? '#f0fdf4' : '#fef2f2';
+  el.style.color        = type === 'success' ? '#166534' : '#dc2626';
+  el.style.border       = `1px solid ${type === 'success' ? '#bbf7d0' : '#fecaca'}`;
+  el.style.borderRadius = '10px';
+  el.style.padding      = '12px 16px';
+}
+
+// ── Logout ─────────────────────────────────────────────────
+function handleLogout() {
+  clearSession();
+  window.location.href = 'index.html';
+}
+
+// ── Toast ──────────────────────────────────────────────────
+function showToast(msg, type = 'success') {
+  const toast = document.getElementById('profileToast');
+  const text  = document.getElementById('toastMessage');
+  text.textContent = msg;
+  toast.className = `profile-toast ${type} show`;
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>

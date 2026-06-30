@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Checkout &amp; Booking | Book Your Vacations</title>
+  <meta name="description" content="Secure booking and payment page for your dream vacation package." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    body { background: var(--cream); }
+
+    .checkout-page {
+      padding-top: calc(var(--navbar-height) + 40px);
+      padding-bottom: 80px;
+    }
+
+    .checkout-container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* ── Checkout Left Panel ── */
+    .checkout-form-section {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .checkout-form-section h2 {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      color: var(--navy);
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .checkout-step {
+      margin-bottom: 36px;
+    }
+
+    .checkout-step-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .checkout-step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Form Layout */
+    .co-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .co-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .co-group label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .co-group input,
+    .co-group select {
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .co-group input:focus,
+    .co-group select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(201,168,76,0.1);
+    }
+
+    .co-group.error input {
+      border-color: #e74c3c;
+    }
+
+    /* ── Coupon Code ── */
+    .coupon-box {
+      display: flex;
+      gap: 10px;
+    }
+
+    .coupon-box input {
+      flex: 1;
+      padding: 12px 14px;
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-md);
+      font-family: monospace;
+      font-size: 1rem;
+      text-transform: uppercase;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .coupon-box input:focus {
+      border-color: var(--gold);
+      border-style: solid;
+      background: var(--white);
+    }
+
+    .coupon-btn {
+      padding: 0 24px;
+      border-radius: var(--radius-md);
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .coupon-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .coupon-message {
+      font-size: 0.82rem;
+      margin-top: 8px;
+      display: none;
+      animation: fadeUp 0.3s ease;
+    }
+
+    /* ── Payment Methods ── */
+    .payment-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .payment-tab {
+      padding: 16px 12px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      cursor: pointer;
+      background: var(--white);
+      transition: all 0.3s;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .payment-tab i {
+      font-size: 1.4rem;
+      color: var(--text-light);
+      transition: color 0.3s;
+    }
+
+    .payment-tab:hover {
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .payment-tab.active {
+      border-color: var(--navy);
+      background: rgba(10,22,40,0.02);
+      color: var(--navy);
+    }
+
+    .payment-tab.active i {
+      color: var(--gold);
+    }
+
+    .payment-panel {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      background: var(--cream);
+      animation: fadeUp 0.3s ease both;
+    }
+
+    .payment-panel.active { display: block; }
+
+    /* UPI Panel */
+    .upi-qr-box {
+      text-align: center;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .upi-qr-code {
+      width: 160px;
+      height: 160px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .upi-qr-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Card Details Input nice styles */
+    .card-number-wrapper {
+      position: relative;
+    }
+    .card-logo-icon {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      font-size: 1.2rem;
+      color: var(--text-light);
+    }
+
+    /* Netbanking grid */
+    .nb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .nb-bank-btn {
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+
+    .nb-bank-btn:hover, .nb-bank-btn.selected {
+      border-color: var(--navy);
+      background: rgba(10,22,40,0.02);
+    }
+
+    .nb-bank-btn span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      display: inline-block;
+    }
+
+    .nb-bank-btn.selected span {
+      background: var(--gold);
+    }
+
+    /* ── Right Panel: Order Summary ── */
+    .checkout-summary {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: calc(var(--navbar-height) + 40px);
+    }
+
+    .summary-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .summary-pkg-card {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .summary-pkg-img {
+      width: 70px;
+      height: 70px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .summary-pkg-info h3 {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .summary-pkg-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-body);
+      margin-bottom: 12px;
+    }
+
+    .summary-row.total {
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+      padding-top: 16px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .pay-secure-btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 24px;
+      transition: all 0.3s;
+    }
+
+    .pay-secure-btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,168,76,0.35);
+    }
+
+    .pay-secure-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Overlay loader */
+    .payment-loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,22,40,0.92);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .payment-loader-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .spinner-box {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(255,255,255,0.1);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 1s infinite linear;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .checkout-container { grid-template-columns: 1fr; }
+      .checkout-summary { position: static; }
+    }
+
+    @media (max-width: 600px) {
+      .checkout-form-section { padding: 24px 20px; }
+      .co-grid-2 { grid-template-columns: 1fr; gap: 0; }
+      .payment-tabs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-main">Book Your Vacations</span>
+      <span class="logo-sub">Travel with Trust</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open mobile menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true">
+  <span class="mobile-menu-logo">BYV</span>
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="packages.html">Packages</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+
+<main class="checkout-page" role="main">
+  <div class="container">
+    <div class="checkout-container">
+
+      <!-- checkout inputs -->
+      <div class="checkout-form-section">
+        <h2><i class="fas fa-lock" style="color:var(--gold);"></i> Secure Checkout &amp; Booking</h2>
+
+        <!-- step 1 form details -->
+        <section class="checkout-step" aria-labelledby="step1-title">
+          <h3 class="checkout-step-title" id="step1-title">
+            <span class="checkout-step-num">1</span> Traveler Information
+          </h3>
+          <form id="detailsForm">
+            <div class="co-grid-2">
+              <div class="co-group" id="cg-name">
+                <label for="co-name">Full Name *</label>
+                <input type="text" id="co-name" placeholder="e.g. Rahul Sharma" required />
+              </div>
+              <div class="co-group" id="cg-email">
+                <label for="co-email">Email Address *</label>
+                <input type="email" id="co-email" placeholder="your@email.com" required />
+              </div>
+            </div>
+            <div class="co-grid-2">
+              <div class="co-group" id="cg-phone">
+                <label for="co-phone">Phone Number *</label>
+                <input type="tel" id="co-phone" placeholder="10-digit mobile number" required />
+              </div>
+              <div class="co-group" id="cg-date">
+                <label for="co-date">Travel Date *</label>
+                <input type="date" id="co-date" required />
+              </div>
+            </div>
+            <div class="co-grid-2">
+              <div class="co-group">
+                <label for="co-travelers">No. of Travelers</label>
+                <select id="co-travelers" onchange="updateTotalCost()">
+                  <option value="1">1 Person</option>
+                  <option value="2" selected>2 People</option>
+                  <option value="3">3 People</option>
+                  <option value="4">4 People</option>
+                  <option value="5">5 People</option>
+                  <option value="6">6+ People</option>
+                </select>
+              </div>
+              <div class="co-group">
+                <label for="co-rooms">Preferred Rooms</label>
+                <select id="co-rooms">
+                  <option value="1">1 Double Room</option>
+                  <option value="2">2 Double Rooms</option>
+                  <option value="3">3 Double Rooms</option>
+                  <option value="family">Family Suite</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- step 2 coupon code -->
+        <section class="checkout-step" aria-labelledby="step2-title">
+          <h3 class="checkout-step-title" id="step2-title">
+            <span class="checkout-step-num">2</span> Apply Discount Coupon
+          </h3>
+          <div class="coupon-box">
+            <input type="text" id="coupon-input" placeholder="Enter coupon code (e.g. FIRSTBYV, TRUST5000)" aria-label="Coupon code" />
+            <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
+          </div>
+          <div class="coupon-message" id="couponMsg">Code applied!</div>
+          <p style="font-size:0.75rem; color:var(--text-muted); margin-top:8px;">
+            💡 Try applying codes: <strong style="color:var(--navy);">FIRSTBYV</strong> (10% Off) or <strong style="color:var(--navy);">TRUST5000</strong> (₹5,000 Off)
+          </p>
+        </section>
+
+        <!-- step 3 payment -->
+        <section class="checkout-step" aria-labelledby="step3-title" style="margin-bottom:0;">
+          <h3 class="checkout-step-title" id="step3-title">
+            <span class="checkout-step-num">3</span> Select Payment Method
+          </h3>
+
+          <!-- Payment Tabs -->
+          <div class="payment-tabs" role="tablist" aria-label="Payment options">
+            <button class="payment-tab active" id="tab-upi" role="tab" aria-selected="true" aria-controls="panel-upi" onclick="switchPayMethod('upi')">
+              <i class="fas fa-mobile-alt"></i> PhonePe / GPay / UPI
+            </button>
+            <button class="payment-tab" id="tab-card" role="tab" aria-selected="false" aria-controls="panel-card" onclick="switchPayMethod('card')">
+              <i class="fas fa-credit-card"></i> Credit / Debit Card
+            </button>
+            <button class="payment-tab" id="tab-nb" role="tab" aria-selected="false" aria-controls="panel-nb" onclick="switchPayMethod('nb')">
+              <i class="fas fa-university"></i> Net Banking
+            </button>
+          </div>
+
+          <!-- Tab 1: UPI / PhonePe / GPay -->
+          <div class="payment-panel active" id="panel-upi" role="tabpanel" aria-labelledby="tab-upi">
+            <div class="upi-qr-box">
+              <p style="font-size:0.88rem;color:var(--text-dark);font-weight:600;">Scan QR code with PhonePe, Google Pay or BHIM app</p>
+              <div class="upi-qr-code">
+                <!-- Inline placeholder QR code SVG -->
+                <svg width="100" height="100" viewBox="0 0 29 29" fill="none" class="upi-qr-img" aria-label="UPI QR Code">
+                  <path d="M0 0h9v9H0zm1 1v7h7V1zm2 2h3v3H3zm7-3h9v9h-9zm1 1v7h7V1zm2 2h3v3h-3zm7-3h9v9h-9zm1 1v7h7V1zm2 2h3v3h-3zM0 10h1v9H0zm2 0h1v2H2zm3 0h3v1H5zm1 2h1v4H6zm2 1h1v6H8zm11-3h1v3h-1zm2 0h7v1h-7zm0 2h3v1h-3zm4 0h3v2h-3zm-14 7h9v9H9zm1 1v7h7V18zm2 2h3v3h-3zm13-2h1v1h-1zm1 1h2v3h-2zm-3 2h2v1h-2zm2 1h3v2h-3zm-2 2h1v1h-1z" fill="#0A1628"/>
+                </svg>
+              </div>
+              <p style="font-size:0.78rem;color:var(--text-muted);">or pay using your UPI ID</p>
+            </div>
+            <div class="co-group">
+              <label for="upi-id">Enter UPI ID (e.g. user@ybl)</label>
+              <input type="text" id="upi-id" placeholder="yourname@upi" aria-label="UPI ID" />
+            </div>
+          </div>
+
+          <!-- Tab 2: Credit / Debit Card -->
+          <div class="payment-panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card">
+            <div class="co-group">
+              <label for="card-num">Card Number</label>
+              <div class="card-number-wrapper">
+                <input type="text" id="card-num" placeholder="0000 0000 0000 0000" maxlength="19" aria-label="Card number" />
+                <i class="fas fa-credit-card card-logo-icon" id="cardLogo"></i>
+              </div>
+            </div>
+            <div class="co-grid-2">
+              <div class="co-group">
+                <label for="card-expiry">Expiry Date</label>
+                <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" aria-label="Expiry date" />
+              </div>
+              <div class="co-group">
+                <label for="card-cvv">CVV</label>
+                <input type="password" id="card-cvv" placeholder="•••" maxlength="3" aria-label="CVV" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Net Banking -->
+          <div class="payment-panel" id="panel-nb" role="tabpanel" aria-labelledby="tab-nb">
+            <p style="font-size:0.85rem;margin-bottom:14px;color:var(--text-dark);font-weight:600;">Select your Bank</p>
+            <div class="nb-grid">
+              <button class="nb-bank-btn active" onclick="selectBank(this)"><span></span> State Bank of India</button>
+              <button class="nb-bank-btn" onclick="selectBank(this)"><span></span> HDFC Bank</button>
+              <button class="nb-bank-btn" onclick="selectBank(this)"><span></span> ICICI Bank</button>
+              <button class="nb-bank-btn" onclick="selectBank(this)"><span></span> Axis Bank</button>
+              <button class="nb-bank-btn" onclick="selectBank(this)"><span></span> Kotak Bank</button>
+              <button class="nb-bank-btn" onclick="selectBank(this)"><span></span> IndusInd Bank</button>
+            </div>
+          </div>
+
+        </section>
+      </div>
+
+      <!-- order review sidebar -->
+      <aside class="checkout-summary" aria-label="Order summary">
+        <h3 class="summary-title">Booking Summary</h3>
+        <div class="summary-pkg-card">
+          <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=100&q=80" alt="" class="summary-pkg-img" id="sumPkgImg" />
+          <div class="summary-pkg-info">
+            <h3 id="sumPkgTitle">Custom Tour</h3>
+            <p id="sumPkgMeta"><i class="fas fa-clock"></i> 4 Nights / 5 Days</p>
+            <p id="sumPkgPrice" style="color:var(--gold);font-weight:700;margin-top:2px;">₹15,999 / person</p>
+          </div>
+        </div>
+
+        <div class="summary-row">
+          <span>Base Package Cost</span>
+          <span id="sumBaseCost">₹15,999</span>
+        </div>
+        <div class="summary-row">
+          <span>Travelers</span>
+          <span id="sumTravelers">2 People</span>
+        </div>
+        <div class="summary-row" id="sumCouponRow" style="display:none; color:#16a34a; font-weight:600;">
+          <span>Coupon Discount</span>
+          <span id="sumDiscount">-₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>GST &amp; Travel Fees (5%)</span>
+          <span id="sumGst">₹1,600</span>
+        </div>
+
+        <div class="summary-row total">
+          <span>Total Amount</span>
+          <span id="sumTotal">₹33,598</span>
+        </div>
+
+        <button class="pay-secure-btn" id="payBtn" onclick="processPayment()">
+          <i class="fas fa-lock"></i> Confirm &amp; Pay Securely
+        </button>
+
+        <p style="font-size:0.72rem; color:var(--text-muted); text-align:center; margin-top:16px; line-height:1.5;">
+          🔒 Fully encrypted secure transaction. By clicking you agree to our Terms &amp; Conditions.
+        </p>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<!-- loading overlay screen -->
+<div class="payment-loader-overlay" id="paymentLoader" aria-hidden="true">
+  <div class="spinner-box"></div>
+  <h2 style="font-family:var(--font-heading);font-size:1.6rem;margin-bottom:8px;letter-spacing:0.02em;">Processing Secure Payment</h2>
+  <p style="color:rgba(255,255,255,0.7);font-size:0.9rem;">Please do not refresh this page or close the window...</p>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/packages.js"></script>
+<script>
+  'use strict';
+
+  // ── Package Info & Setup ───────────────────────────────────
+  let packageId = 'goa'; // default fallback
+  let packagePrice = 15999;
+  let couponCode = '';
+  let discountAmount = 0;
+
+  // Retrieve pkg from URL parameters
+  const urlParams = new URLSearchParams(window.location.search);
+  const pkgParam = urlParams.get('pkg');
+  if (pkgParam && packageData[pkgParam]) {
+    packageId = pkgParam;
+  }
+
+  // Pre-fill user data if logged in
+  const userSession = getSession();
+  if (userSession) {
+    document.getElementById('co-name').value = userSession.name || '';
+    document.getElementById('co-email').value = userSession.email || '';
+    document.getElementById('co-phone').value = userSession.phone || '';
+  }
+
+  // Set min date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('co-date').min = today;
+
+  // Set package summaries
+  function loadPackageDetails() {
+    const pkg = packageData[packageId];
+    if (!pkg) return;
+
+    packagePrice = parseInt(pkg.price.replace(/[^\d]/g, ''), 10);
+    document.getElementById('sumPkgTitle').textContent = pkg.title;
+    document.getElementById('sumPkgImg').src = pkg.img;
+    document.getElementById('sumPkgImg').alt = pkg.imgAlt;
+    document.getElementById('sumPkgMeta').innerHTML = `<i class="fas fa-clock"></i> ${pkg.duration}`;
+    document.getElementById('sumPkgPrice').textContent = `${pkg.price} / person`;
+
+    updateTotalCost();
+  }
+
+  // Calculate Costs
+  function updateTotalCost() {
+    const count = parseInt(document.getElementById('co-travelers').value, 10);
+    const baseTotal = packagePrice * count;
+
+    document.getElementById('sumBaseCost').textContent = '₹' + baseTotal.toLocaleString('en-IN');
+    document.getElementById('sumTravelers').textContent = `${count} ${count === 1 ? 'Person' : 'People'}`;
+
+    // Re-verify coupon if active
+    if (couponCode === 'FIRSTBYV') {
+      discountAmount = Math.round(baseTotal * 0.10);
+    } else if (couponCode === 'TRUST5000') {
+      discountAmount = 5000;
+    } else if (couponCode === 'TRAVELFREE') {
+      discountAmount = 10000;
+    } else {
+      discountAmount = 0;
+    }
+
+    if (discountAmount > 0) {
+      document.getElementById('sumCouponRow').style.display = 'flex';
+      document.getElementById('sumDiscount').textContent = `-₹` + discountAmount.toLocaleString('en-IN');
+    } else {
+      document.getElementById('sumCouponRow').style.display = 'none';
+    }
+
+    const netBase = Math.max(0, baseTotal - discountAmount);
+    const gst = Math.round(netBase * 0.05);
+    const total = netBase + gst;
+
+    document.getElementById('sumGst').textContent = '₹' + gst.toLocaleString('en-IN');
+    document.getElementById('sumTotal').textContent = '₹' + total.toLocaleString('en-IN');
+  }
+
+  // ── Apply Coupon Code ─────────────────────────────────────
+  function applyCoupon() {
+    const input = document.getElementById('coupon-input').value.trim().toUpperCase();
+    const msgEl = document.getElementById('couponMsg');
+
+    if (!input) {
+      showCouponMessage('Please enter a coupon code.', 'error');
+      return;
+    }
+
+    if (input === 'FIRSTBYV') {
+      couponCode = input;
+      showCouponMessage('✓ Code applied successfully! 10% discount applied.', 'success');
+    } else if (input === 'TRUST5000') {
+      couponCode = input;
+      showCouponMessage('✓ Code applied successfully! ₹5,000 discount applied.', 'success');
+    } else if (input === 'TRAVELFREE') {
+      couponCode = input;
+      showCouponMessage('✓ Code applied! Special promotional ₹10,000 discount.', 'success');
+    } else {
+      couponCode = '';
+      showCouponMessage('✕ Invalid coupon code. Please try another one.', 'error');
+    }
+
+    updateTotalCost();
+  }
+
+  function showCouponMessage(msg, type) {
+    const el = document.getElementById('couponMsg');
+    el.textContent = msg;
+    el.style.display = 'block';
+    el.style.color = type === 'success' ? '#16a34a' : '#e74c3c';
+  }
+
+  // ── Payment Panels Switching ──────────────────────────────
+  function switchPayMethod(method) {
+    document.querySelectorAll('.payment-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.id === `tab-${method}`);
+      btn.setAttribute('aria-selected', btn.id === `tab-${method}`);
+    });
+    document.querySelectorAll('.payment-panel').forEach(p => {
+      p.classList.toggle('active', p.id === `panel-${method}`);
+    });
+  }
+
+  function selectBank(btn) {
+    document.querySelectorAll('.nb-bank-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  // Form Field validation helpers
+  function setError(id, hasErr) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('error', hasErr);
+  }
+
+  // Format Card Number (adds spaces every 4 digits)
+  document.getElementById('card-num')?.addEventListener('input', function(e) {
+    let val = this.value.replace(/\D/g, '');
+    let formatted = val.match(/.{1,4}/g)?.join(' ') || val;
+    this.value = formatted;
+
+    // Detect card logo icon
+    const logo = document.getElementById('cardLogo');
+    if (val.startsWith('4')) {
+      logo.className = 'fab fa-cc-visa card-logo-icon';
+      logo.style.color = '#374151';
+    } else if (val.startsWith('5')) {
+      logo.className = 'fab fa-cc-mastercard card-logo-icon';
+      logo.style.color = '#e74c3c';
+    } else {
+      logo.className = 'fas fa-credit-card card-logo-icon';
+      logo.style.color = '';
+    }
+  });
+
+  // Format Expiry MM/YY
+  document.getElementById('card-expiry')?.addEventListener('input', function(e) {
+    let val = this.value.replace(/\D/g, '');
+    if (val.length >= 2) {
+      this.value = val.substring(0, 2) + '/' + val.substring(2, 4);
+    } else {
+      this.value = val;
+    }
+  });
+
+  // ── Process Booking & Payment ──────────────────────────────
+  function processPayment() {
+    const name = document.getElementById('co-name').value.trim();
+    const email = document.getElementById('co-email').value.trim();
+    const phone = document.getElementById('co-phone').value.trim();
+    const date = document.getElementById('co-date').value;
+
+    const nameOk = name.length >= 3;
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const phoneOk = /^[6-9]\d{9}$/.test(phone.replace(/\s/g, ''));
+    const dateOk = date !== '';
+
+    setError('cg-name', !nameOk);
+    setError('cg-email', !emailOk);
+    setError('cg-phone', !phoneOk);
+    setError('cg-date', !dateOk);
+
+    if (!nameOk || !emailOk || !phoneOk || !dateOk) {
+      // scroll to errors
+      const firstError = document.querySelector('.co-group.error');
+      firstError?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // Trigger overlay loader
+    const loader = document.getElementById('paymentLoader');
+    loader.classList.add('active');
+
+    // Simulate Payment Processing
+    setTimeout(() => {
+      // If user is logged in, save the booking in their profile bookings
+      if (userSession) {
+        const bookings = userSession.bookings || [];
+        const count = parseInt(document.getElementById('co-travelers').value, 10);
+        const amtText = document.getElementById('sumTotal').textContent;
+
+        const newBooking = {
+          id: 'BYV' + Math.floor(1000 + Math.random() * 9000),
+          destination: packageData[packageId]?.title || 'Custom Tour',
+          date: date,
+          travelers: count,
+          amount: amtText,
+          type: packageData[packageId]?.type || 'Domestic',
+          status: 'Confirmed'
+        };
+
+        bookings.unshift(newBooking);
+        userSession.bookings = bookings;
+        updateUserProfile({ bookings: bookings });
+      }
+
+      // Redirect to success page with query details
+      window.location.href = `success.html?type=payment&pkg=${packageId}&total=${encodeURIComponent(document.getElementById('sumTotal').textContent)}`;
+    }, 2800);
+  }
+
+  // Load immediately
+  window.onload = loadPackageDetails;
+</script>
+
+</body>
+</html>

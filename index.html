@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Your Vacations | Travel with Trust — Hyderabad's Premier Travel Agency</title>
+  <meta name="description" content="Book Your Vacations is Hyderabad's trusted travel agency offering handcrafted tour packages to Goa, Kashmir, Kerala, Manali, Dubai, Bali, Singapore, Europe and more. Travel with Trust." />
+  <meta name="keywords" content="travel agency hyderabad, tour packages india, goa tour, kashmir trip, kerala tour, manali ladakh, dubai tour package, bali singapore europe, book your vacations" />
+  <meta name="author" content="Book Your Vacations" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Book Your Vacations | Travel with Trust" />
+  <meta property="og:description" content="Hyderabad's trusted travel agency. Explore India and the world with handcrafted tour packages at the best prices." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bookyourvacations.in/" />
+  <!-- Canonical -->
+  <link rel="canonical" href="https://bookyourvacations.in/" />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="Book Your Vacations – Home">
+      <span class="logo-main">Book Your Vacations</span>
+      <span class="logo-sub">Travel with Trust</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Enquire Now</a>
+    <button class="hamburger" id="hamburger" aria-label="Open mobile menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- mobile menu -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+  <span class="mobile-menu-logo">BYV</span>
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="packages.html">Packages</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="mobile-menu-cta">Enquire Now &rarr;</a>
+  <div class="mobile-social">
+    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+  </div>
+</div>
+
+
+<section class="hero" aria-label="Hero section">
+  <!-- Auto-playing background video (muted, looped, like reference site) -->
+  <video
+    class="hero-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    poster="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1920&q=80"
+    aria-hidden="true"
+  >
+    <source src="https://videos.pexels.com/video-files/1739010/1739010-hd_1920_1080_30fps.mp4" type="video/mp4" />
+    <!-- Fallback for older browsers -->
+  </video>
+
+  <!-- dark overlay -->
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <!-- hero content -->
+  <div class="hero-content">
+    <span class="hero-label">Welcome to</span>
+    <h1 class="hero-title">Book Your Vacations</h1>
+    <p class="hero-tagline">Travel with Trust</p>
+    <p class="hero-description">
+      From the snow-capped peaks of Kashmir to the sun-kissed shores of Bali —
+      we craft journeys that become lifelong memories. Your dream destination awaits.
+    </p>
+    <div class="hero-actions">
+      <a href="packages.html" class="btn btn-primary" id="hero-explore-btn">
+        <i class="fas fa-compass"></i> Explore Packages
+      </a>
+      <a href="contact.html" class="btn btn-outline" id="hero-contact-btn">
+        <i class="fas fa-phone"></i> Talk to an Expert
+      </a>
+    </div>
+  </div>
+
+  <!-- search bar -->
+  <div class="hero-search" role="search" aria-label="Quick destination search">
+    <div class="hero-search-grid">
+      <div class="hero-search-field">
+        <label for="search-destination">Destination</label>
+        <select id="search-destination" aria-label="Select destination">
+          <option value="">Choose destination...</option>
+          <option>Goa</option>
+          <option>Kashmir</option>
+          <option>Kerala</option>
+          <option>Manali</option>
+          <option>Ladakh</option>
+          <option>Dubai</option>
+          <option>Bali</option>
+          <option>Singapore</option>
+          <option>Europe</option>
+        </select>
+      </div>
+      <div class="hero-search-field">
+        <label for="search-date">Travel Date</label>
+        <input type="date" id="search-date" aria-label="Select travel date" />
+      </div>
+      <div class="hero-search-field">
+        <label for="search-travelers">Travelers</label>
+        <input type="number" id="search-travelers" min="1" max="50" placeholder="No. of travelers" aria-label="Number of travelers" />
+      </div>
+      <button class="hero-search-btn" onclick="window.location.href='packages.html'" aria-label="Search packages">
+        <i class="fas fa-search"></i> Search
+      </button>
+    </div>
+  </div>
+
+  <!-- scroll arrow -->
+  <div class="scroll-indicator" aria-hidden="true">
+    <div class="mouse"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+
+<section class="destinations-section section" aria-labelledby="destinations-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Explore</span>
+      <h2 id="destinations-heading">Popular Destinations</h2>
+      <div class="divider"></div>
+      <p>Discover our most-loved destinations, handpicked for unforgettable experiences across India and beyond.</p>
+    </div>
+    <div class="destinations-scroll-wrapper">
+      <div class="destinations-strip">
+
+        <a href="packages.html" class="dest-card reveal reveal-delay-1" aria-label="Goa tour packages">
+          <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=400&q=80" alt="Beautiful beaches of Goa, India" loading="lazy" />
+          <div class="dest-card-overlay" aria-hidden="true"></div>
+          <span class="dest-card-badge">Domestic</span>
+          <div class="dest-card-info">
+            <div class="dest-card-name">Goa</div>
+            <div class="dest-card-price">From ₹15,999</div>
+          </div>
+        </a>
+
+        <a href="packages.html" class="dest-card reveal reveal-delay-2" aria-label="Kashmir tour packages">
+          <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=400&q=80" alt="Snow-covered mountains of Kashmir" loading="lazy" />
+          <div class="dest-card-overlay" aria-hidden="true"></div>
+          <span class="dest-card-badge">Domestic</span>
+          <div class="dest-card-info">
+            <div class="dest-card-name">Kashmir</div>
+            <div class="dest-card-price">From ₹28,999</div>
+          </div>
+        </a>
+
+        <a href="packages.html" class="dest-card reveal reveal-delay-3" aria-label="Kerala tour packages">
+          <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=400&q=80" alt="Tranquil backwaters of Kerala" loading="lazy" />
+          <div class="dest-card-overlay" aria-hidden="true"></div>
+          <span class="dest-card-badge">Domestic</span>
+          <div class="dest-card-info">
+            <div class="dest-card-name">Kerala</div>
+            <div class="dest-card-price">From ₹22,499</div>
+          </div>
+        </a>
+
+        <a href="packages.html" class="dest-card reveal reveal-delay-4" aria-label="Manali tour packages">
+          <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=400&q=80" alt="Snow-clad Manali hills in Himachal Pradesh" loading="lazy" />
+          <div class="dest-card-overlay" aria-hidden="true"></div>
+          <span class="dest-card-badge">Domestic</span>
+          <div class="dest-card-info">
+            <div class="dest-card-name">Manali</div>
+            <div class="dest-card-price">From ₹18,999</div>
+          </div>
+        </a>
+
+        <a href="packages.html" class="dest-card reveal reveal-delay-5" aria-label="Ladakh tour packages">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Majestic Ladakh landscape with mountains and lakes" loading="lazy" />
+          <div class="dest-card-overlay" aria-hidden="true"></div>
+          <span class="dest-card-badge">Domestic</span>
+          <div class="dest-card-info">
+            <div class="dest-card-name">Ladakh</div>
+            <div class="dest-card-price">From ₹35,999</div>
+          </div>
+        </a>
+
+        <a href="packages.html" class="dest-card reveal" aria-label="Dubai tour packages">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=80" alt="Dubai skyline with Burj Khalifa" loading="lazy" />
+          <div class="dest-card-overlay" aria-hidden="true"></div>
+          <span class="dest-card-badge" style="background:rgba(10,22,40,0.8);color:#fff;">Intl.</span>
+          <div class="dest-card-info">
+            <div class="dest-card-name">Dubai</div>
+            <div class="dest-card-price">From ₹59,999</div>
+          </div>
+        </a>
+
+        <a href="packages.html" class="dest-card reveal" aria-label="Bali tour packages">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&q=80" alt="Iconic rice terraces and temples of Bali, Indonesia" loading="lazy" />
+          <div class="dest-card-overlay" aria-hidden="true"></div>
+          <span class="dest-card-badge" style="background:rgba(10,22,40,0.8);color:#fff;">Intl.</span>
+          <div class="dest-card-info">
+            <div class="dest-card-name">Bali</div>
+            <div class="dest-card-price">From ₹64,999</div>
+          </div>
+        </a>
+
+        <a href="packages.html" class="dest-card reveal" aria-label="Singapore tour packages">
+          <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=400&q=80" alt="Singapore city skyline and Marina Bay Sands" loading="lazy" />
+          <div class="dest-card-overlay" aria-hidden="true"></div>
+          <span class="dest-card-badge" style="background:rgba(10,22,40,0.8);color:#fff;">Intl.</span>
+          <div class="dest-card-info">
+            <div class="dest-card-name">Singapore</div>
+            <div class="dest-card-price">From ₹72,999</div>
+          </div>
+        </a>
+
+        <a href="packages.html" class="dest-card reveal" aria-label="Europe tour packages">
+          <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=400&q=80" alt="Beautiful European city with historic architecture" loading="lazy" />
+          <div class="dest-card-overlay" aria-hidden="true"></div>
+          <span class="dest-card-badge" style="background:rgba(10,22,40,0.8);color:#fff;">Intl.</span>
+          <div class="dest-card-info">
+            <div class="dest-card-name">Europe</div>
+            <div class="dest-card-price">From ₹1,49,999</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="packages-section section" aria-labelledby="packages-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Top Picks</span>
+      <h2 id="packages-heading">Featured Tour Packages</h2>
+      <div class="divider"></div>
+      <p>Our most popular packages, loved by thousands of happy travelers across India.</p>
+    </div>
+    <div class="packages-grid">
+
+      <!-- Package 1: Goa -->
+      <article class="package-card reveal reveal-delay-1">
+        <div class="package-card-img">
+          <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600&q=80" alt="Goa beaches and nightlife" loading="lazy" />
+          <span class="badge badge-domestic">Domestic</span>
+          <span class="rating-pill"><i class="fas fa-star"></i> 4.8</span>
+        </div>
+        <div class="package-card-body">
+          <h3 class="package-card-title">Goa Beach Escape</h3>
+          <div class="package-card-meta">
+            <span><i class="fas fa-clock icon"></i> 4N / 5D</span>
+            <span><i class="fas fa-users icon"></i> 2+ People</span>
+          </div>
+          <p class="package-card-desc">Sun, sand, and seafood! Experience Goa's vibrant beaches, historic churches, water sports, and legendary nightlife in this perfect tropical escape.</p>
+          <div class="package-card-footer">
+            <div class="package-price">
+              <span class="package-price-label">Starting from</span>
+              <span class="package-price-value">₹15,999</span>
+              <span class="package-price-note">per person</span>
+            </div>
+            <div class="package-card-actions">
+              <button class="btn btn-sm btn-outline-dark" onclick="openModal('goa')" id="details-goa" aria-label="View details for Goa package">Details</button>
+              <a href="contact.html" class="btn btn-sm btn-primary" id="book-goa">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Package 2: Kashmir -->
+      <article class="package-card reveal reveal-delay-2">
+        <div class="package-card-img">
+          <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80" alt="Kashmir valley and Dal Lake" loading="lazy" />
+          <span class="badge badge-domestic">Domestic</span>
+          <span class="rating-pill"><i class="fas fa-star"></i> 4.9</span>
+        </div>
+        <div class="package-card-body">
+          <h3 class="package-card-title">Kashmir Paradise</h3>
+          <div class="package-card-meta">
+            <span><i class="fas fa-clock icon"></i> 6N / 7D</span>
+            <span><i class="fas fa-users icon"></i> 2+ People</span>
+          </div>
+          <p class="package-card-desc">Experience Heaven on Earth — shikara rides on Dal Lake, the tulip gardens of Pahalgam, the snow-clad meadows of Gulmarg, and authentic Kashmiri cuisine.</p>
+          <div class="package-card-footer">
+            <div class="package-price">
+              <span class="package-price-label">Starting from</span>
+              <span class="package-price-value">₹28,999</span>
+              <span class="package-price-note">per person</span>
+            </div>
+            <div class="package-card-actions">
+              <button class="btn btn-sm btn-outline-dark" onclick="openModal('kashmir')" id="details-kashmir" aria-label="View details for Kashmir package">Details</button>
+              <a href="contact.html" class="btn btn-sm btn-primary" id="book-kashmir">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Package 3: Bali -->
+      <article class="package-card reveal reveal-delay-3">
+        <div class="package-card-img">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali rice terraces and temples" loading="lazy" />
+          <span class="badge badge-international">International</span>
+          <span class="rating-pill"><i class="fas fa-star"></i> 4.7</span>
+        </div>
+        <div class="package-card-body">
+          <h3 class="package-card-title">Bali Island Bliss</h3>
+          <div class="package-card-meta">
+            <span><i class="fas fa-clock icon"></i> 6N / 7D</span>
+            <span><i class="fas fa-users icon"></i> 2+ People</span>
+          </div>
+          <p class="package-card-desc">Discover the magic of Bali — lush rice terraces, ancient Hindu temples, world-class spas, pristine beaches, and a vibrant arts and culture scene.</p>
+          <div class="package-card-footer">
+            <div class="package-price">
+              <span class="package-price-label">Starting from</span>
+              <span class="package-price-value">₹64,999</span>
+              <span class="package-price-note">per person</span>
+            </div>
+            <div class="package-card-actions">
+              <button class="btn btn-sm btn-outline-dark" onclick="openModal('bali')" id="details-bali" aria-label="View details for Bali package">Details</button>
+              <a href="contact.html" class="btn btn-sm btn-primary" id="book-bali">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <div style="text-align:center; margin-top: 44px;" class="reveal">
+      <a href="packages.html" class="btn btn-outline-dark" id="view-all-packages">
+        View All Packages <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<section class="why-section section" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Our Promise</span>
+      <h2 id="why-heading">Why Choose Us?</h2>
+      <div class="divider"></div>
+      <p>We go beyond just booking tickets — we create experiences that stay with you forever.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon" aria-hidden="true">🏆</div>
+        <h3>15+ Years of Trust</h3>
+        <p>Since 2009, we've been crafting dream holidays for thousands of Indian families with complete transparency and dedication.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon" aria-hidden="true">💰</div>
+        <h3>Best Price Guarantee</h3>
+        <p>We offer the most competitive rates in the market. Find a better price and we'll match it — no questions asked.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon" aria-hidden="true">🛡️</div>
+        <h3>100% Safe Travel</h3>
+        <p>Your safety is our top priority. Every package is designed with verified, trusted accommodation and transport partners.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-4">
+        <div class="why-icon" aria-hidden="true">📞</div>
+        <h3>24/7 Expert Support</h3>
+        <p>Our travel experts are available round-the-clock. Whether you need help planning or support on the road, we're always here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="stats-section" aria-labelledby="stats-heading">
+  <h2 id="stats-heading" class="sr-only">Our Achievements</h2>
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal reveal-delay-1">
+        <span class="stat-number" data-target="12000" data-suffix="+">0</span>
+        <span class="stat-label">Happy Travelers</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <span class="stat-number" data-target="50" data-suffix="+">0</span>
+        <span class="stat-label">Destinations Covered</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <span class="stat-number" data-target="15" data-suffix="+ Yrs">0</span>
+        <span class="stat-label">Years of Experience</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-4">
+        <span class="stat-number" data-target="98" data-suffix="%">0</span>
+        <span class="stat-label">Customer Satisfaction</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="testimonials-section section" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Reviews</span>
+      <h2 id="testimonials-heading">What Our Travelers Say</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="testimonials-slider" id="testimonialsSlider">
+      <div class="testimonials-track" id="testimonialsTrack">
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <div class="testimonial-quote" aria-hidden="true">"</div>
+          <p class="testimonial-text">Our Kashmir trip was absolutely magical! The team at Book Your Vacations handled every single detail perfectly. From the shikara rides on Dal Lake to the snow activities in Gulmarg, everything was flawless. Highly recommended!</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">R</div>
+            <div>
+              <div class="testimonial-name">Ravi Sharma</div>
+              <div class="testimonial-location">Hyderabad, Telangana</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <div class="testimonial-quote" aria-hidden="true">"</div>
+          <p class="testimonial-text">Booked our Bali honeymoon package and it was beyond our expectations. The resort they chose was stunning, the itinerary was perfectly balanced, and the 24/7 support was reassuring. Will book again!</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">P</div>
+            <div>
+              <div class="testimonial-name">Priya & Arjun Reddy</div>
+              <div class="testimonial-location">Hyderabad, Telangana</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars" aria-label="4 out of 5 stars">★★★★★</div>
+          <div class="testimonial-quote" aria-hidden="true">"</div>
+          <p class="testimonial-text">Travelled with my family of 6 to Kerala — the backwater houseboat experience was truly unforgettable. Great value for money and the team was incredibly responsive throughout. Thank you BYV!</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">S</div>
+            <div>
+              <div class="testimonial-name">Suresh Kumar</div>
+              <div class="testimonial-location">Bengaluru, Karnataka</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <div class="testimonial-quote" aria-hidden="true">"</div>
+          <p class="testimonial-text">The Europe tour exceeded all our expectations. 10 nights across 5 countries, perfectly organized. Hotels were top-class and the itinerary left us with just enough free time. Absolutely worth every rupee!</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">M</div>
+            <div>
+              <div class="testimonial-name">Meera Iyer</div>
+              <div class="testimonial-location">Chennai, Tamil Nadu</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="slider-controls" aria-label="Testimonial navigation">
+      <button class="slider-btn" id="testimPrev" aria-label="Previous testimonial"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-dots" id="testimDots" role="tablist">
+        <div class="slider-dot active" role="tab" aria-label="Testimonial 1" data-index="0"></div>
+        <div class="slider-dot" role="tab" aria-label="Testimonial 2" data-index="1"></div>
+        <div class="slider-dot" role="tab" aria-label="Testimonial 3" data-index="2"></div>
+        <div class="slider-dot" role="tab" aria-label="Testimonial 4" data-index="3"></div>
+      </div>
+      <button class="slider-btn" id="testimNext" aria-label="Next testimonial"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+
+<section class="newsletter-section" aria-labelledby="newsletter-heading">
+  <div class="container">
+    <div class="newsletter-inner">
+      <div class="newsletter-text reveal-left">
+        <span class="label" style="color:var(--gold-light);font-size:0.72rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:10px;display:block;">Stay Inspired</span>
+        <h2 id="newsletter-heading">Get Travel Deals & Tips</h2>
+        <p>Subscribe to our newsletter and be the first to know about exclusive offers, new destinations, and travel inspiration every month.</p>
+      </div>
+      <div class="reveal-right">
+        <form class="newsletter-form" id="newsletterForm" novalidate aria-label="Newsletter subscription">
+          <input type="email" id="newsletter-email" placeholder="Enter your email address" aria-label="Email address for newsletter" required />
+          <button type="submit" class="btn btn-primary" id="newsletter-submit">Subscribe</button>
+        </form>
+        <p style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:10px;">No spam, ever. Unsubscribe any time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <span class="logo-main">Book Your Vacations</span>
+        <span class="logo-sub">Travel with Trust</span>
+        <p>Your trusted travel partner since 2009. We craft unforgettable journeys across India and the world with complete care and transparency.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Follow us on Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Subscribe on YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Follow us on Twitter"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html"><i class="fas fa-chevron-right" style="font-size:0.6rem"></i> Home</a>
+          <a href="about.html"><i class="fas fa-chevron-right" style="font-size:0.6rem"></i> About Us</a>
+          <a href="packages.html"><i class="fas fa-chevron-right" style="font-size:0.6rem"></i> Tour Packages</a>
+          <a href="gallery.html"><i class="fas fa-chevron-right" style="font-size:0.6rem"></i> Gallery</a>
+          <a href="contact.html"><i class="fas fa-chevron-right" style="font-size:0.6rem"></i> Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer-col">
+        <h4>Top Destinations</h4>
+        <nav class="footer-links" aria-label="Popular destinations">
+          <a href="packages.html">Goa</a>
+          <a href="packages.html">Kashmir</a>
+          <a href="packages.html">Kerala</a>
+          <a href="packages.html">Bali</a>
+          <a href="packages.html">Dubai</a>
+          <a href="packages.html">Europe</a>
+        </nav>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item">
+          <i class="fas fa-map-marker-alt ico"></i>
+          <span>3rd Floor, Cyber Towers, Hitech City, Hyderabad – 500081, Telangana</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-phone ico"></i>
+          <span><a href="tel:+919492738273" style="color:inherit;">+91 9492738273</a></span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-envelope ico"></i>
+          <span><a href="mailto:info@bookyourvacations.in" style="color:inherit;">info@bookyourvacations.in</a></span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-clock ico"></i>
+          <span>Mon–Sat: 9:00 AM – 7:00 PM</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <p>&copy; 2025 Book Your Vacations. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<div class="modal-backdrop" id="packageModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-img" id="modalImg">
+      <img src="" alt="" id="modalImgSrc" />
+    </div>
+    <div class="modal-body">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Package Details</h2>
+        <button class="modal-close-btn" onclick="closeModal()" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-meta-row" id="modalMeta"></div>
+      <div id="modalContent"></div>
+      <div class="modal-footer">
+        <div>
+          <span style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">Starting from</span>
+          <div style="font-family:var(--font-heading);font-size:1.8rem;font-weight:700;color:var(--navy)" id="modalPrice">₹0</div>
+        </div>
+        <a href="contact.html" class="btn btn-primary" id="modal-book-now-btn">Book This Package</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- back to top button -->
+<button id="scrollToTop" aria-label="Scroll back to top" title="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+
+<script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+<script src="js/packages.js"></script>
+<script src="js/slider.js"></script>
+
+</body>
+</html>
